@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Key Sprint Arena</title>
+
+<style>
+
+/* ==============================
+   BASIC RESET
+============================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+/* ==============================
+   BODY
+============================== */
+
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            circle at top,
+            #243b80,
+            #080c18 60%
+        );
+
+    color: white;
+
+    display: flex;
+    justify-content: center;
+
+    padding: 30px 15px;
+}
+
+
+/* ==============================
+   MAIN GAME
+============================== */
+
+.game {
+    width: 900px;
+    max-width: 100%;
+}
+
+
+/* ==============================
+   HEADER
+============================== */
+
+.header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+
+/* ==============================
+   LOGO
+============================== */
+
+.game-logo {
+    width: 200px;
+    max-width: 90%;
+    height: auto;
+
+    display: block;
+
+    margin: 0 auto;
+
+    filter:
+        drop-shadow(
+            0 0 20px
+            rgba(0, 229, 255, 0.35)
+        );
+}
+
+
+/* ==============================
+   HEADER TEXT
+============================== */
+
+.header p {
+    color: #aeb9d6;
+    margin-top: 10px;
+    font-size: 16px;
+}
+.tagline {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-top: 20px;
+    color: white;
+}
+
+
+/* ==============================
+   STATISTICS
+============================== */
+
+.stats {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 12px;
+
+    margin-bottom: 20px;
+}
+
+
+.stat {
+    background:
+        rgba(255,255,255,0.08);
+
+    border-radius: 15px;
+
+    padding: 18px;
+
+    text-align: center;
+
+    border:
+        1px solid
+        rgba(255,255,255,0.05);
+}
+
+
+.stat-value {
+    font-size: 30px;
+    font-weight: bold;
+    color: #00e5ff;
+}
+
+
+.stat-label {
+    font-size: 12px;
+    color: #9ba8c7;
+    margin-top: 5px;
+}
+
+
+/* ==============================
+   GAME ARENA
+============================== */
+
+.arena {
+    background:
+        rgba(10,15,30,0.9);
+
+    border-radius: 20px;
+
+    padding: 25px;
+
+    border:
+        1px solid
+        rgba(0,229,255,0.08);
+
+    box-shadow:
+        0 10px 40px
+        rgba(0,0,0,0.35);
+}
+
+
+/* ==============================
+   TIMER BAR
+============================== */
+
+.timer-bar {
+    height: 8px;
+
+    background: #202944;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    margin-bottom: 25px;
+}
+
+
+#timerProgress {
+    height: 100%;
+
+    width: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            #00e5ff,
+            #8b5cf6
+        );
+
+    transition:
+        width 1s linear;
+}
+
+
+/* ==============================
+   TEXT TO TYPE
+============================== */
+
+.text-box {
+    font-size: 25px;
+
+    line-height: 1.8;
+
+    background: #131a30;
+
+    border-radius: 15px;
+
+    padding: 25px;
+
+    margin-bottom: 20px;
+
+    min-height: 160px;
+
+    color: #65708d;
+}
+
+
+/* CORRECT TEXT */
+
+.correct {
+    color: #4ade80;
+}
+
+
+/* INCORRECT TEXT */
+
+.incorrect {
+    color: #ff4d6d;
+
+    background:
+        rgba(255,0,0,0.1);
+}
+
+
+/* CURRENT CHARACTER */
+
+.current {
+    border-bottom:
+        3px solid #00e5ff;
+}
+
+
+/* ==============================
+   TYPING BOX
+============================== */
+
+textarea {
+    width: 100%;
+
+    height: 130px;
+
+    resize: none;
+
+    border:
+        2px solid #293454;
+
+    border-radius: 15px;
+
+    background: #0d1326;
+
+    color: white;
+
+    padding: 18px;
+
+    font-size: 20px;
+
+    outline: none;
+}
+
+
+textarea:focus {
+    border-color: #00e5ff;
+}
+
+
+textarea:disabled {
+    opacity: 0.4;
+}
+
+
+/* ==============================
+   BOTTOM AREA
+============================== */
+
+.bottom {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-top: 20px;
+}
+
+
+/* COMBO */
+
+.combo {
+    color: #ffd166;
+
+    font-size: 20px;
+
+    font-weight: bold;
+}
+
+
+/* ==============================
+   BUTTON
+============================== */
+
+button {
+    border: none;
+
+    border-radius: 12px;
+
+    padding: 14px 25px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #00c6ff,
+            #7c3aed
+        );
+
+    color: white;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease;
+}
+
+
+button:hover {
+    transform:
+        translateY(-2px);
+}
+
+
+/* ==============================
+   RESULT SCREEN
+============================== */
+
+.result {
+    display: none;
+
+    text-align: center;
+
+    margin-top: 25px;
+
+    padding: 30px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(0,229,255,0.12),
+            rgba(139,92,246,0.12)
+        );
+
+    border-radius: 20px;
+}
+
+
+.result h2 {
+    font-size: 35px;
+
+    margin-bottom: 15px;
+}
+
+
+/* FINAL WPM */
+
+.final-score {
+    font-size: 60px;
+
+    font-weight: bold;
+
+    color: #00e5ff;
+
+    margin: 15px;
+}
+
+
+/* CHAMPION MESSAGE */
+
+.champion {
+    color: #ffd166;
+
+    font-size: 20px;
+
+    margin: 15px;
+}
+
+
+/* ==============================
+   MOBILE
+============================== */
+
+@media(max-width:600px) {
+
+    .stats {
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+    .game-logo {
+        width: 200px;
+    }
+
+    .text-box {
+        font-size: 19px;
+    }
+
+    .bottom {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    button {
+        width: 100%;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =================================
+     MAIN GAME
+================================= -->
+
+<main class="game">
+
+
+<!-- =================================
+     HEADER + LOGO
+================================= -->
+
+<header class="header">
+
+
+    <!--
+        YOUR LOGO
+
+        Make sure logo.png is in
+        the same folder as this HTML file.
+    -->
+
+    <img
+    src="logo.png"
+    class="game-logo"
+    alt="Key Sprint Arena Logo"
+>
+
+<h1 class="tagline">
+    TYPE FAST. STAY ACCURATE. BECOME THE CHAMPION.
+</h1>
+
+
+</header>
+
+
+<!-- =================================
+     STATISTICS
+================================= -->
+
+<section class="stats">
+
+
+    <!-- TIME -->
+
+    <div class="stat">
+
+        <div
+            class="stat-value"
+            id="time">
+
+            60
+
+        </div>
+
+        <div class="stat-label">
+
+            SECONDS
+
+        </div>
+
+    </div>
+
+
+    <!-- WPM -->
+
+    <div class="stat">
+
+        <div
+            class="stat-value"
+            id="wpm">
+
+            0
+
+        </div>
+
+        <div class="stat-label">
+
+            WPM
+
+        </div>
+
+    </div>
+
+
+    <!-- ACCURACY -->
+
+    <div class="stat">
+
+        <div
+            class="stat-value"
+            id="accuracy">
+
+            100%
+
+        </div>
+
+        <div class="stat-label">
+
+            ACCURACY
+
+        </div>
+
+    </div>
+
+
+    <!-- SCORE -->
+
+    <div class="stat">
+
+        <div
+            class="stat-value"
+            id="score">
+
+            0
+
+        </div>
+
+        <div class="stat-label">
+
+            SCORE
+
+        </div>
+
+    </div>
+
+
+</section>
+
+
+<!-- =================================
+     GAME ARENA
+================================= -->
+
+<section class="arena">
+
+
+    <!-- TIMER -->
+
+    <div class="timer-bar">
+
+        <div id="timerProgress"></div>
+
+    </div>
+
+
+    <!-- SENTENCE TO TYPE -->
+
+    <div
+        id="textDisplay"
+        class="text-box">
+
+    </div>
+
+
+    <!-- TYPING INPUT -->
+
+    <textarea
+        id="input"
+        placeholder="Start typing here..."
+        spellcheck="false">
+    </textarea>
+
+
+    <!-- BOTTOM -->
+
+    <div class="bottom">
+
+
+        <!-- COMBO -->
+
+        <div class="combo">
+
+            🔥 Combo:
+
+            <span id="combo">
+
+                0
+
+            </span>
+
+        </div>
+
+
+        <!-- RESTART -->
+
+        <button id="restartBtn">
+
+            Restart Game
+
+        </button>
+
+
+    </div>
+
+
+    <!-- =================================
+         GAME OVER
+    ================================= -->
+
+    <div
+        id="result"
+        class="result">
+
+
+        <h2>
+
+            🏆 GAME OVER
+
+        </h2>
+
+
+        <!-- FINAL WPM -->
+
+        <div class="final-score">
+
+            <span id="finalWpm">
+
+                0
+
+            </span>
+
+            WPM
+
+        </div>
+
+
+        <!-- CHAMPION MESSAGE -->
+
+        <div
+            class="champion"
+            id="championMessage">
+
+        </div>
+
+
+        <!-- ACCURACY -->
+
+        <p>
+
+            Accuracy:
+
+            <strong id="finalAccuracy">
+
+                0%
+
+            </strong>
+
+        </p>
+
+
+        <!-- SCORE -->
+
+        <p>
+
+            Score:
+
+            <strong id="finalScore">
+
+                0
+
+            </strong>
+
+        </p>
+
+
+        <br>
+
+
+        <!-- PLAY AGAIN -->
+
+        <button onclick="startGame()">
+
+            Play Again
+
+        </button>
+
+
+    </div>
+
+
+</section>
+
+
+</main>
+
+
+<script>
+
+
+/* =================================
+   SENTENCES
+================================= */
+
+const sentences = [
+
+    "The quick brown fox jumps over the lazy dog.",
+
+    "Success comes from consistent practice and patience.",
+
+    "Every champion was once a beginner who refused to quit.",
+
+    "Fast typing is useful when speed and accuracy work together.",
+
+    "The best way to improve is to practice every day.",
+
+    "Technology moves quickly and great ideas can change the world.",
+
+    "Focus on accuracy first and speed will naturally follow.",
+
+    "A good typist keeps their hands relaxed and their eyes focused.",
+
+    "Small improvements every day can create incredible results.",
+
+    "Challenge yourself to type faster without making mistakes."
+
+];
+
+
+/* =================================
+   HTML ELEMENTS
+================================= */
+
+const textDisplay =
+    document.getElementById("textDisplay");
+
+const input =
+    document.getElementById("input");
+
+const timeDisplay =
+    document.getElementById("time");
+
+const wpmDisplay =
+    document.getElementById("wpm");
+
+const accuracyDisplay =
+    document.getElementById("accuracy");
+
+const scoreDisplay =
+    document.getElementById("score");
+
+const comboDisplay =
+    document.getElementById("combo");
+
+const timerProgress =
+    document.getElementById("timerProgress");
+
+const result =
+    document.getElementById("result");
+
+const restartBtn =
+    document.getElementById("restartBtn");
+
+const finalWpm =
+    document.getElementById("finalWpm");
+
+const finalAccuracy =
+    document.getElementById("finalAccuracy");
+
+const finalScore =
+    document.getElementById("finalScore");
+
+const championMessage =
+    document.getElementById("championMessage");
+
+
+/* =================================
+   GAME VARIABLES
+================================= */
+
+let currentText = "";
+
+let timeLeft = 60;
+
+let timer = null;
+
+let gameRunning = false;
+
+let startTime = null;
+
+let correctCharacters = 0;
+
+let totalCharacters = 0;
+
+let score = 0;
+
+let combo = 0;
+
+
+/* =================================
+   HIGH SCORE
+================================= */
+
+let highScore =
+    Number(
+        localStorage.getItem(
+            "typingChampionHighScore"
+        )
+    ) || 0;
+
+
+/* =================================
+   RANDOM SENTENCE
+================================= */
+
+function getRandomSentence() {
+
+    return sentences[
+        Math.floor(
+            Math.random() *
+            sentences.length
+        )
+    ];
+
+}
+
+
+/* =================================
+   DISPLAY SENTENCE
+================================= */
+
+function renderText() {
+
+    const typed = input.value;
+
+    textDisplay.innerHTML = "";
+
+
+    for (
+        let i = 0;
+        i < currentText.length;
+        i++
+    ) {
+
+
+        const span =
+            document.createElement("span");
+
+
+        span.textContent =
+            currentText[i];
+
+
+        /* CORRECT / INCORRECT */
+
+        if (
+            i < typed.length
+        ) {
+
+
+            if (
+                typed[i] ===
+                currentText[i]
+            ) {
+
+                span.className =
+                    "correct";
+
+            }
+
+            else {
+
+                span.className =
+                    "incorrect";
+
+            }
+
+        }
+
+
+        /* CURRENT CHARACTER */
+
+        if (
+            i === typed.length
+        ) {
+
+            span.classList.add(
+                "current"
+            );
+
+        }
+
+
+        textDisplay.appendChild(
+            span
+        );
+
+    }
+
+}
+
+
+/* =================================
+   START GAME
+================================= */
+
+function startGame() {
+
+
+    clearInterval(timer);
+
+
+    currentText =
+        getRandomSentence();
+
+
+    input.value = "";
+
+    input.disabled = false;
+
+
+    timeLeft = 60;
+
+    gameRunning = false;
+
+    startTime = null;
+
+
+    correctCharacters = 0;
+
+    totalCharacters = 0;
+
+    score = 0;
+
+    combo = 0;
+
+
+    /* RESET DISPLAY */
+
+    timeDisplay.textContent =
+        "60";
+
+
+    wpmDisplay.textContent =
+        "0";
+
+
+    accuracyDisplay.textContent =
+        "100%";
+
+
+    scoreDisplay.textContent =
+        "0";
+
+
+    comboDisplay.textContent =
+        "0";
+
+
+    timerProgress.style.width =
+        "100%";
+
+
+    result.style.display =
+        "none";
+
+
+    renderText();
+
+
+    input.focus();
+
+}
+
+
+/* =================================
+   START TIMER
+================================= */
+
+function beginTimer() {
+
+
+    if (gameRunning) {
+
+        return;
+
+    }
+
+
+    gameRunning = true;
+
+
+    startTime =
+        Date.now();
+
+
+    timer =
+        setInterval(
+            function() {
+
+
+                timeLeft--;
+
+
+                timeDisplay.textContent =
+                    timeLeft;
+
+
+                timerProgress.style.width =
+                    (timeLeft / 60 * 100)
+                    + "%";
+
+
+                updateStats();
+
+
+                /* GAME OVER */
+
+                if (
+                    timeLeft <= 0
+                ) {
+
+
+                    clearInterval(timer);
+
+
+                    endGame();
+
+                }
+
+
+            },
+            1000
+        );
+
+}
+
+
+/* =================================
+   TYPING EVENT
+================================= */
+
+input.addEventListener(
+    "input",
+    function() {
+
+
+        /* START TIMER */
+
+        if (!gameRunning) {
+
+            beginTimer();
+
+        }
+
+
+        const typed =
+            input.value;
+
+
+        correctCharacters = 0;
+
+
+        totalCharacters =
+            typed.length;
+
+
+        /* COUNT CORRECT CHARACTERS */
+
+        for (
+            let i = 0;
+
+            i < typed.length &&
+            i < currentText.length;
+
+            i++
+        ) {
+
+
+            if (
+                typed[i] ===
+                currentText[i]
+            ) {
+
+                correctCharacters++;
+
+            }
+
+        }
+
+
+        /* COMBO */
+
+        if (
+            typed.length > 0 &&
+            typed[
+                typed.length - 1
+            ] ===
+            currentText[
+                typed.length - 1
+            ]
+        ) {
+
+            combo++;
+
+        }
+
+        else {
+
+            combo = 0;
+
+        }
+
+
+        renderText();
+
+
+        updateStats();
+
+
+        /* SENTENCE COMPLETED */
+
+        if (
+            typed === currentText
+        ) {
+
+
+            score +=
+                100 +
+                (combo * 10);
+
+
+            combo++;
+
+
+            currentText =
+                getRandomSentence();
+
+
+            input.value = "";
+
+
+            correctCharacters = 0;
+
+            totalCharacters = 0;
+
+
+            renderText();
+
+        }
+
+    }
+);
+
+
+/* =================================
+   UPDATE STATISTICS
+================================= */
+
+function updateStats() {
+
+
+    if (!startTime) {
+
+        return;
+
+    }
+
+
+    const elapsedSeconds =
+        (
+            Date.now() -
+            startTime
+        ) / 1000;
+
+
+    if (
+        elapsedSeconds <= 0
+    ) {
+
+        return;
+
+    }
+
+
+    /* WPM */
+
+    const words =
+        correctCharacters / 5;
+
+
+    const wpm =
+        Math.round(
+            words /
+            (elapsedSeconds / 60)
+        );
+
+
+    /* ACCURACY */
+
+    let accuracy = 100;
+
+
+    if (
+        totalCharacters > 0
+    ) {
+
+
+        accuracy =
+            Math.round(
+                (
+                    correctCharacters /
+                    totalCharacters
+                ) * 100
+            );
+
+    }
+
+
+    /* DISPLAY */
+
+    wpmDisplay.textContent =
+        Math.max(
+            0,
+            wpm
+        );
+
+
+    accuracyDisplay.textContent =
+        Math.max(
+            0,
+            accuracy
+        ) + "%";
+
+
+    scoreDisplay.textContent =
+        score;
+
+
+    comboDisplay.textContent =
+        combo;
+
+}
+
+
+/* =================================
+   END GAME
+================================= */
+
+function endGame() {
+
+
+    clearInterval(timer);
+
+
+    gameRunning = false;
+
+
+    input.disabled = true;
+
+
+    /* GET FINAL VALUES */
+
+    const wpm =
+        Number(
+            wpmDisplay.textContent
+        );
+
+
+    const accuracy =
+        Number(
+            accuracyDisplay
+                .textContent
+                .replace("%", "")
+        );
+
+
+    /* FINAL SCORE */
+
+    const finalPoints =
+        score +
+        (wpm * 5) +
+        (accuracy * 2);
+
+
+    score =
+        finalPoints;
+
+
+    /* =================================
+       HIGH SCORE
+    ================================= */
+
+    if (
+        score > highScore
+    ) {
+
+
+        highScore =
+            score;
+
+
+        localStorage.setItem(
+            "typingChampionHighScore",
+            highScore
+        );
+
+
+        championMessage.textContent =
+            "👑 NEW CHAMPION!";
+
+    }
+
+    else {
+
+
+        championMessage.textContent =
+            "🥇 High Score: " +
+            highScore;
+
+    }
+
+
+    /* =================================
+       SHOW RESULTS
+    ================================= */
+
+    finalWpm.textContent =
+        wpm;
+
+
+    finalAccuracy.textContent =
+        accuracy + "%";
+
+
+    finalScore.textContent =
+        score;
+
+
+    result.style.display =
+        "block";
+
+
+    /* SCROLL TO RESULT */
+
+    result.scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+
+/* =================================
+   RESTART BUTTON
+================================= */
+
+restartBtn.addEventListener(
+    "click",
+    function() {
+
+        startGame();
+
+    }
+);
+
+
+/* =================================
+   INITIALIZE GAME
+================================= */
+
+startGame();
+
+
+</script>
+
+
+</body>
+
+</html>
